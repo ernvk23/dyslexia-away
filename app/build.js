@@ -95,7 +95,12 @@ function buildExtension(browser = 'chrome') {
             if (!fs.existsSync(sourcePath)) {
                 throw new Error(`Required source file not found: ${file}`);
             }
-            copyFile(sourcePath, destPath);
+            if (browser === 'chrome' && file === 'fonts.css') {
+                const css = fs.readFileSync(sourcePath, 'utf8');
+                fs.writeFileSync(destPath, css.replaceAll('moz-extension://', 'chrome-extension://'));
+            } else {
+                copyFile(sourcePath, destPath);
+            }
             console.log(`✓ ${file}`);
         }
 

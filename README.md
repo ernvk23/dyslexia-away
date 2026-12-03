@@ -36,6 +36,10 @@ Download the ZIP from [Latest Release](https://github.com/ernvk23/dyslexia-away/
 * **Firefox:** `about:debugging` → "This Firefox" → "Load Temporary Add-on"
 * **Chrome/Chromium:** `chrome://extensions` → enable "Developer mode" → drag & drop the ZIP
 
+### Build from Source
+
+Run `npm run build` from the repository root with Node.js 20+ and `zip` installed. It creates `dist/dyslexia-away-chrome.zip` and `dist/dyslexia-away-firefox.zip`.
+
 ## Usage
 
 Under extensions, click it to toggle and adjust settings.

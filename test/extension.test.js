@@ -34,12 +34,14 @@ describe('build', () => {
         const workspace = await makeWorkspace();
         try {
             execFileSync('node', ['app/build.js', 'chrome'], { cwd: workspace, stdio: 'pipe' });
-            const files = zipList(path.join(workspace, 'dist', 'dyslexia-away-chrome.zip'));
+            const zip = path.join(workspace, 'dist', 'dyslexia-away-chrome.zip');
+            const files = zipList(zip);
             for (const required of ['manifest.json', 'background.js', 'content.js', 'popup.js', 'popup.html', 'style.css', 'fonts.css']) {
                 assert.ok(files.includes(required), `chrome zip missing required file: ${required}`);
             }
             assert.ok(files.some(f => f.startsWith('fonts/Andika')), 'chrome zip missing font assets');
             assert.ok(files.some(f => f.startsWith('_locales/en/')), 'chrome zip missing default locale');
+            assertPackagedFontSources(zip, files, 'chrome-extension://__MSG_@@extension_id__/');
         } finally {
             await fsp.rm(workspace, { recursive: true, force: true });
         }
@@ -49,9 +51,11 @@ describe('build', () => {
         const workspace = await makeWorkspace();
         try {
             execFileSync('node', ['app/build.js', 'firefox'], { cwd: workspace, stdio: 'pipe' });
-            const files = zipList(path.join(workspace, 'dist', 'dyslexia-away-firefox.zip'));
+            const zip = path.join(workspace, 'dist', 'dyslexia-away-firefox.zip');
+            const files = zipList(zip);
             assert.ok(files.includes('manifest.json'), 'firefox zip missing manifest');
             assert.ok(files.includes('background.js'), 'firefox zip missing background.js');
+            assertPackagedFontSources(zip, files, 'moz-extension://__MSG_@@extension_id__/');
         } finally {
             await fsp.rm(workspace, { recursive: true, force: true });
         }
@@ -363,6 +367,21 @@ function zipList(zipPath) {
         .split('\n')
         .map(s => s.trim())
         .filter(Boolean);
+}
+
+function assertPackagedFontSources(zip, files, prefix) {
+    const css = execFileSync('unzip', ['-p', zip, 'fonts.css'], { encoding: 'utf8' });
+    const faces = css.match(/@font-face\s*\{[^}]+\}/g) || [];
+    assert.ok(faces.length > 0, 'fonts.css must declare font faces');
+    const fontSources = faces.map(face => {
+        const urls = [...face.matchAll(/url\('([^']+)'\)/g)];
+        assert.equal(urls.length, 1, 'each face must have one font URL');
+        const url = urls[0][1];
+        assert.ok(url.startsWith(`${prefix}fonts/`), `incorrect font URL: ${url}`);
+        return url.slice(prefix.length);
+    });
+    const bundledFonts = files.filter(file => file.startsWith('fonts/') && file.endsWith('.woff2'));
+    assert.deepEqual(fontSources.sort(), bundledFonts.sort(), 'fonts.css must reference every bundled font exactly once');
 }
 
 async function copyDir(src, dest) {

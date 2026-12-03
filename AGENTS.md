@@ -26,12 +26,13 @@ dist/                Disposable build output (gitignored; local zips may exist)
 - Chrome 123 is the floor because `app/popup.css` uses `light-dark()`. Chrome 99 remains the historical minimum for the messaging Promise APIs (`runtime.sendMessage()`/`tabs.sendMessage()`). While supporting Chrome 123–147, keep `runtime.onMessage` listeners on `sendResponse`/`return true`; Promise-returning listeners require Chrome 148.
 - `background.js` is the direct background entry in both builds: a Chrome service worker and a Firefox background script.
 - Build output is two zips at `dist/dyslexia-away-chrome.zip` and `dist/dyslexia-away-firefox.zip`. The per-browser staging dir (`dist/chrome`, `dist/firefox`) is created then deleted after zipping, so it does not persist.
+- `app/fonts.css` uses `moz-extension://` font URLs. The Chrome build rewrites the scheme to `chrome-extension://`.
 - `build.js` fails closed when required runtime files/directories are missing (`srcFiles`, selected manifest, `fonts/`, `icons/`, `_locales/`). Project-root docs such as `README.md` are optional.
 - Static JSON (manifests, `_locales/*/messages.json`) is still copied without syntax/schema validation by `build.js`; the test suite parses it, so keep tests green before release.
 
 ## Build & Test
 
-Requires Node.js >= 20 and the system `zip` binary (`build.js` shells out to `zip`; tests shell out to `zipinfo`).
+Requires Node.js >= 20. Builds use `zip`. Archive tests also use `zipinfo` and `unzip`.
 
 ```bash
 npm test                                # node --test (auto-discovers test/)
