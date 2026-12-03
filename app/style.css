@@ -50,13 +50,13 @@ html.d-away-active :is(p, li, dd, blockquote, article, figcaption, [role="articl
 }
 
 /* Keep code and SVG spacing normal */
-:where(html.d-away-active :is(svg)),
+:where(html.d-away-active svg),
 :where(html.d-away-active:not(.da-include-code) :is(pre, code, kbd, samp, .monaco-editor, .cm-editor, .CodeMirror, .ace_editor, .blob-code, [class*="code-"])) {
     letter-spacing: normal;
     word-spacing: normal;
 }
 
-/* OpenDyslexic has no real italics */
+/* Avoid broken OpenDyslexic bold italics on elements that can inherit bold. */
 html.d-away-active.od-no-italic :is(b, strong, i, em, cite, address, var, dfn, th, h1, h2, h3, h4, h5, h6) {
     font-style: normal !important;
 }
