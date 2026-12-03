@@ -154,6 +154,34 @@ describe('isSupportedUrl (background.js)', () => {
     });
 });
 
+test('a live child frame cannot mask a missing top-frame listener during injection', async () => {
+    const event = { addListener() {} };
+    const injections = [];
+    let topFrameReady = false;
+    const browser = {
+        storage: { onChanged: event },
+        runtime: { onStartup: event, onInstalled: event, onMessage: event },
+        tabs: {
+            async sendMessage(tabId, message, options) {
+                if (options?.frameId === 0 && !topFrameReady) throw new Error('No receiver');
+                return true; // An untargeted PING would get the child's reply.
+            }
+        },
+        scripting: {
+            async insertCSS({ target }) { injections.push(['css', target.allFrames]); },
+            async executeScript({ target }) {
+                injections.push(['js', target.allFrames]);
+                topFrameReady = true;
+            }
+        }
+    };
+    const context = vm.createContext({ browser });
+    vm.runInContext(fs.readFileSync(path.join(APP, 'background.js'), 'utf8'), context);
+    await context.ensureInjected(1, 'https://example.com');
+    await context.ensureInjected(1, 'https://example.com');
+    assert.deepEqual(injections, [['css', true], ['js', true]]);
+});
+
 describe('content lifecycle', () => {
     test('supports Firefox and pre-148 Chrome without duplicate listeners', async () => {
         const source = fs.readFileSync(path.join(APP, 'content.js'), 'utf8');

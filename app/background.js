@@ -64,7 +64,8 @@ async function ensureInjected(tabId, tabUrl) {
         const url = tabUrl || (await browser.tabs.get(tabId).catch(() => null))?.url;
         if (!isSupportedUrl(url)) return;
 
-        const alive = await browser.tabs.sendMessage(tabId, { action: 'PING' }).catch(() => false);
+        // Check the main frame so a child's reply cannot skip recovery for the tab.
+        const alive = await browser.tabs.sendMessage(tabId, { action: 'PING' }, { frameId: 0 }).catch(() => false);
         if (alive) return;
 
         await browser.scripting.insertCSS({ target: { tabId, allFrames: true }, files: ['fonts.css', 'style.css'] });
