@@ -119,7 +119,6 @@ describe('static assets', () => {
         assert.ok(codes.includes('en'), 'default locale _locales/en must exist');
         for (const code of codes) {
             const file = path.join(localesDir, code, 'messages.json');
-            assert.ok(fs.existsSync(file), `${code} is missing messages.json`);
             readJson(file); // a JSON syntax error here silently breaks i18n for this language
         }
     });
