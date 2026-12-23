@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -8,8 +8,6 @@
     <title data-i18n="siteTitle">DyslexiaAway | Dyslexic-Friendly Font for Browsers</title>
     <meta name="description" data-i18n="siteDescription"
         content="A simple browser extension that applies a dyslexic-friendly font. For some of us, that small change makes reading a lot easier. Free, open-source, no tracking.">
-    <meta name="keywords"
-        content="dyslexia, dyslexic, accessibility, font, opendyslexic, andika, lexend, shantell sans, atkinson hyperlegible next, browser extension, chrome, firefox, android, reading, free, open-source, reading ease, assistive technology, dyslexia help">
     <meta name="author" content="Edgar R.N">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://ernvk23.github.io/dyslexia-away/">
@@ -21,8 +19,8 @@
     <link rel="alternate" hreflang="ru" href="https://ernvk23.github.io/dyslexia-away/?lang=ru">
     <link rel="alternate" hreflang="x-default" href="https://ernvk23.github.io/dyslexia-away/">
 
-    <!-- Additional SEO meta tags -->
-    <meta name="theme-color" content="#0d8fd8">
+    <meta name="theme-color" content="#fefcf5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1b24" media="(prefers-color-scheme: dark)">
     <meta name="application-name" content="DyslexiaAway">
     <meta name="apple-mobile-web-app-title" content="DyslexiaAway">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,10 +33,10 @@
     <meta property="og:title" content="DyslexiaAway - Read with Ease">
     <meta property="og:description"
         content="A simple browser extension that applies a dyslexic-friendly font. For some of us, that small change makes reading a lot easier.">
-    <meta property="og:image" content="https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=6">
-    <meta property="og:image:width" content="930">
-    <meta property="og:image:height" content="580">
-    <meta property="og:image:alt" content="DyslexiaAway browser extension showing dyslexic-friendly font in action">
+    <meta property="og:image" content="https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=8">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="DyslexiaAway browser extension showing dyslexic-friendly fonts in action">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="es_ES">
     <meta property="og:locale:alternate" content="ru_RU">
@@ -50,11 +48,9 @@
     <meta property="twitter:title" content="DyslexiaAway - Read with Ease">
     <meta property="twitter:description"
         content="A simple browser extension that applies a dyslexic-friendly font. For some of us, that small change makes reading a lot easier.">
-    <meta property="twitter:image" content="https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=6">
+    <meta property="twitter:image" content="https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=8">
     <meta property="twitter:image:alt"
-        content="DyslexiaAway browser extension showing dyslexic-friendly font in action">
-    <meta property="twitter:site" content="@ernvk23">
-    <meta property="twitter:creator" content="@ernvk23">
+        content="DyslexiaAway browser extension showing dyslexic-friendly fonts in action">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -82,8 +78,8 @@
       },
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "softwareVersion": "1.14.2",
-      "image": "https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=6",
-      "screenshot": "https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=6",
+      "image": "https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=8",
+      "screenshot": "https://ernvk23.github.io/dyslexia-away/img/sample-full.jpg?v=8",
       "featureList": [
         "Applies dyslexic-friendly fonts",
         "Adjustable letter and line spacing",
@@ -99,7 +95,7 @@
         "https://addons.mozilla.org/en-US/firefox/addon/dyslexiaaway/"
       ],
       "browserRequirements": "Chrome 123+, Firefox 142+, or compatible browsers",
-      "inLanguage": ["en", "es", "ru", "fr", "de", "it", "pt"],
+      "inLanguage": ["en", "es", "ru"],
       "keywords": "dyslexia, dyslexic, accessibility, font, opendyslexic, andika, lexend, shantell sans, atkinson hyperlegible next, browser extension, chrome, firefox, android, reading, free, open-source"
     }
     </script>
@@ -107,88 +103,38 @@
     <!-- Language detection (must run before CSS) -->
     <script>
         (function () {
-            const browserLang = navigator.language || navigator.userLanguage;
-            const langCode = browserLang.split('-')[0].toLowerCase();
-            const langMap = {
-                'es': 'es',
-                'ru': 'ru'
-            };
-            const lang = langMap[langCode] || 'en';
+            var supported = ['en', 'es', 'ru'];
+            var query = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+            var stored = '';
+            try { stored = (localStorage.getItem('preferred-lang') || '').toLowerCase(); } catch (e) { }
+            var browser = (navigator.language || 'en').toLowerCase().split('-')[0];
+            var lang = supported.indexOf(query) >= 0 ? query
+                : supported.indexOf(stored) >= 0 ? stored
+                : supported.indexOf(browser) >= 0 ? browser
+                : 'en';
+            document.documentElement.classList.add('js');
             document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang;
         })();
     </script>
 
-    <!-- Theme detection (prevents flash of wrong theme) -->
-    <script>
-        (function () {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const saved = localStorage.getItem('site-theme');
-            let theme = 'light';
-            if (saved === 'light' || saved === 'dark') {
-                theme = saved;
-            } else {
-                theme = prefersDark ? 'dark' : 'light';
-            }
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
-
-    <!-- Critical inline CSS: background glow, anti‑FOUC -->
+    <!-- Hide untranslated content briefly (only when JS is available) -->
     <style>
-        :root {
-            --glow: rgba(13, 143, 216, 0.1);
-            --dot: rgba(13, 143, 216, 0.15);
-        }
-
-        [data-theme="dark"] {
-            --glow: rgba(150, 200, 230, 0.12);
-            --dot: rgba(150, 200, 230, 0.09);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme]) {
-                --glow: rgba(150, 200, 230, 0.12);
-                --dot: rgba(150, 200, 230, 0.09);
-            }
-        }
-
-        html[data-lang="es"] [data-i18n],
-        html[data-lang="ru"] [data-i18n] {
+        html.js[data-lang="es"] [data-i18n],
+        html.js[data-lang="ru"] [data-i18n] {
             opacity: 0;
         }
 
-        body.i18n-ready [data-i18n] {
+        html.js.i18n-ready [data-i18n] {
             opacity: 1;
-        }
-
-        @media (max-width: 768px) {
-            #navLinks {
-                visibility: hidden;
-            }
         }
     </style>
 
-    <!-- Main CSS: Critical for layout -->
-    <link rel="preload" href="style.css?v=6" as="style">
-
-    <!-- Translation script: Critical for Spanish users -->
-    <link rel="preload" href="foac_script.js?v=6" as="script">
-
-    <!-- Hero image: Above the fold -->
-    <link rel="preload" href="./img/sample.webp" as="image" type="image/webp" fetchpriority="high">
-
-    <link rel="preload" href="./assets/fonts/ShantellSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="./assets/fonts/ShantellSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- Translation script (async) -->
-    <!-- Position before stylesheet = no stylesheet blocking -->
-    <script src="foac_script.js?v=6" async></script>
-
-    <!-- Main stylesheet : loads in parallel with script-->
-    <link rel="stylesheet" href="style.css?v=6">
-
-    <!-- Main interaction script (deferred)-->
-    <script src="script.js?v=6" defer></script>
+    <link rel="preload" href="./assets/fonts/ShantellSans-VariableFont_wght.woff2" as="font" type="font/woff2"
+        crossorigin>
+    <link rel="stylesheet" href="style.css?v=8">
+    <script src="i18n.js?v=8" defer></script>
+    <script src="script.js?v=8" defer></script>
 
     <!-- Icons & manifest -->
     <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon.png">
@@ -198,148 +144,189 @@
 </head>
 
 <body>
-    <header>
-        <nav aria-label="Main navigation">
-            <a href="#hero" class="logo">DyslexiaAway</a>
-            <button class="burger-menu" id="burgerMenuBtn" type="button" aria-label="Open menu" aria-expanded="false"
-                aria-controls="navLinks">
-                <svg class="nav-svg" fill="none" viewBox="-10 -10 120 120">
-                    <path class="nav-svg-line" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"
-                        d="m 20 40 h 60 a 1 1 0 0 1 0 20 h -60 a 1 1 0 0 1 0 -40 h 30 v 70">
-                    </path>
+    <header class="topline">
+        <span class="brand">DyslexiaAway<span class="brand-dot" aria-hidden="true">.</span></span>
+        <div class="lang-picker">
+            <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false"
+                aria-controls="langMenu" aria-label="Language" data-i18n-aria="langLabel">
+                <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M3 12h18"></path>
+                    <path d="M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"></path>
+                </svg>
+                <span class="lang-current" id="langCurrent">English</span>
+                <svg class="lang-chevron" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"
+                        stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
             </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#hero" aria-label="Get the extension" data-i18n="navGet">Get</a>
-                <a href="#about" aria-label="About the extension" data-i18n="navAbout">About</a>
-                <button class="theme-toggle-button" id="themeToggleBtn" type="button" aria-label="Toggle theme"
-                    title="Toggle light/dark theme">
-                    <!-- Light theme icon (sun) -->
-                    <svg class="theme-icon light" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <circle cx="12" cy="12" r="4" fill="currentColor" />
-                        <path
-                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                    </svg>
-
-                    <!-- Dark theme icon (moon) -->
-                    <svg class="theme-icon dark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </button>
+            <div class="lang-menu" id="langMenu" role="menu" aria-labelledby="langToggle" hidden>
+                <button type="button" role="menuitemradio" aria-checked="true" data-lang="en"
+                    lang="en">English</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="es"
+                    lang="es">Español</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-lang="ru"
+                    lang="ru">Русский</button>
             </div>
-        </nav>
+        </div>
     </header>
 
     <main>
-        <section id="hero">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <h1 data-i18n="heroTitle">Read the web, your way.</h1>
-                    <p data-i18n="heroDescription">A simple browser extension that applies a dyslexic‑friendly font. If
-                        reading has ever felt hard, this might help. <strong>Free forever :)</strong></p>
-                    <div class="cta-group">
-                        <a href="https://chromewebstore.google.com/detail/dyslexiaaway-beta/cdlibplbalgnomagghdgogdofiphhjce"
-                            target="_blank" rel="noopener noreferrer" class="btn-store chrome"
-                            aria-label="Get for Chrome" data-i18n="getChrome">Get for Chrome</a>
-                        <a href="https://addons.mozilla.org/en-US/firefox/addon/dyslexiaaway/" target="_blank"
-                            rel="noopener noreferrer" class="btn-store firefox" aria-label="Get for Firefox"
-                            data-i18n="getFirefox">Get for
-                            Firefox</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <img src="./img/sample.webp" alt="DyslexiaAway extension" height="380" width="210">
-                </div>
-            </div>
-            <a href="#about" class="scroll-indicator" aria-label="See features">
-                <svg viewBox="0 0 24 24" class="scroll-chevron" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true">
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                    <g id="SVGRepo_iconCarrier">
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title" data-i18n="heroTitle">Read the web, <span class="mark">your way.</span></h1>
+            <p class="lede" data-i18n="heroDescription">A simple browser extension that applies a dyslexic‑friendly
+                font. If reading has ever felt hard, this might help. <strong>Free forever :)</strong></p>
+            <div class="cta-group">
+                <a href="https://chromewebstore.google.com/detail/dyslexiaaway-beta/cdlibplbalgnomagghdgogdofiphhjce"
+                    target="_blank" rel="noopener noreferrer" class="btn btn-chrome" aria-label="Get for Chrome"
+                    data-i18n-aria="getChrome">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
-                            d="M19 9L14 14.1599C13.7429 14.4323 13.4329 14.6493 13.089 14.7976C12.7451 14.9459 12.3745 15.0225 12 15.0225C11.6255 15.0225 11.2549 14.9459 10.9109 14.7976C10.567 14.6493 10.2571 14.4323 10 14.1599L5 9"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z">
                         </path>
-                    </g>
-                </svg>
-            </a>
+                    </svg>
+                    <span>Chrome</span>
+                </a>
+                <a href="https://addons.mozilla.org/en-US/firefox/addon/dyslexiaaway/" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-firefox" aria-label="Get for Firefox"
+                    data-i18n-aria="getFirefox">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M20.452 3.445a11.002 11.002 0 00-2.482-1.908C16.944.997 15.098.093 12.477.032c-.734-.017-1.457.03-2.174.144-.72.114-1.398.292-2.118.56-1.017.377-1.996.975-2.574 1.554.583-.349 1.476-.733 2.55-.992a10.083 10.083 0 013.729-.167c2.341.34 4.178 1.381 5.48 2.625a8.066 8.066 0 011.298 1.587c1.468 2.382 1.33 5.376.184 7.142-.85 1.312-2.67 2.544-4.37 2.53-.583-.023-1.438-.152-2.25-.566-2.629-1.343-3.021-4.688-1.118-6.306-.632-.136-1.82.13-2.646 1.363-.742 1.107-.7 2.816-.242 4.028a6.473 6.473 0 01-.59-1.895 7.695 7.695 0 01.416-3.845A8.212 8.212 0 019.45 5.399c.896-1.069 1.908-1.72 2.75-2.005-.54-.471-1.411-.738-2.421-.767C8.31 2.583 6.327 3.061 4.7 4.41a8.148 8.148 0 00-1.976 2.414c-.455.836-.691 1.659-.697 1.678.122-1.445.704-2.994 1.248-4.055-.79.413-1.827 1.668-2.41 3.042C.095 9.37-.2 11.608.14 13.989c.966 5.668 5.9 9.982 11.843 9.982C18.62 23.971 24 18.591 24 11.956a11.93 11.93 0 00-3.548-8.511z">
+                        </path>
+                    </svg>
+                    <span>Firefox</span>
+                </a>
+            </div>
         </section>
 
-        <section id="about">
-            <div class="about-content">
-                <h2 data-i18n="aboutTitle">What it does</h2>
-                <div class="features-grid">
-                    <article class="feature-card">
-                        <h3 data-i18n="feature1Title">Dyslexic‑friendly fonts</h3>
-                        <p data-i18n="feature1Desc">Choose from Andika, Lexend, Shantell Sans, OpenDyslexic,
-                            Atkinson Hyperlegible Next, or use any custom font available on your system.</p>
-                        <p class="note"><small data-i18n="fontNote">Note: Language support varies by font.</small></p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature2Title">Adjustable spacing</h3>
-                        <p data-i18n="feature2Desc">Increase letter and line spacing.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature3Title">Site exclusion</h3>
-                        <p data-i18n="feature3Desc">Skip pages where the font change could cause issues.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature4Title">Light & dark themes</h3>
-                        <p data-i18n="feature4Desc">Matches your system theme or choose manually.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature5Title">Cross‑browser compatible</h3>
-                        <p data-i18n="feature5Desc">Works on Chrome, Firefox, Edge, Brave, and Firefox for Android.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature6Title">Minimal overhead</h3>
-                        <p data-i18n="feature6Desc">Runs with near-zero CPU usage. Stays asleep unless settings change.
-                        </p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature7Title">Multi‑language interface</h3>
-                        <p data-i18n="feature7Desc">Available in English, Spanish, French, German, Italian, Portuguese,
-                            and Russian.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature8Title">No data collection</h3>
-                        <p data-i18n="feature8Desc">Everything happens locally. No tracking.</p>
-                    </article>
-                    <article class="feature-card">
-                        <h3 data-i18n="feature9Title">Open source</h3>
-                        <p>
-                            <a href="https://github.com/ernvk23/dyslexia-away" target="_blank" rel="noopener noreferrer"
-                                class="github-link" aria-label="GitHub repository">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path
-                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                </svg>
-                                <span data-i18n="feature9Desc">See source code</span>
-                            </a>
-                        </p>
-                    </article>
+        <section class="demo" id="try" aria-labelledby="try-title">
+            <h2 class="section-label" id="try-title" data-i18n="demoLabel">Try it</h2>
+            <div class="demo-panel" id="demo">
+                <div class="demo-meta">
+                    <span data-i18n="demoHint">Click the text to edit it.</span>
+                    <button type="button" class="reset-btn" id="demoReset" data-i18n="demoReset">Reset</button>
                 </div>
-                <div class="sample-image">
-                    <img src="./img/sample-full.webp?v=6" alt="DyslexiaAway extension in action" height="580"
-                        width="930" loading="lazy" class="fade-img">
+                <p class="demo-text" id="demoText" contenteditable="true" role="textbox" aria-multiline="true"
+                    aria-label="Sample paragraph" data-i18n-aria="demoTextLabel" spellcheck="false"
+                    data-font="system">Reading is personal. Some of us lose our place, skip a line, or feel tired
+                    after a page. A different typeface will not fix everything, but for some people it helps the words
+                    settle down and stay put.</p>
+                <div class="demo-controls">
+                    <div class="font-picker" role="group" aria-label="Font" data-i18n-aria="demoFont">
+                        <button type="button" class="font-btn" data-font-choice="system" aria-pressed="true"
+                            data-i18n="fontSystem">System</button>
+                        <button type="button" class="font-btn" data-font-choice="andika"
+                            aria-pressed="false">Andika</button>
+                        <button type="button" class="font-btn" data-font-choice="shantell"
+                            aria-pressed="false">Shantell Sans</button>
+                        <button type="button" class="font-btn" data-font-choice="opendyslexic"
+                            aria-pressed="false">OpenDyslexic</button>
+                        <button type="button" class="font-btn" data-font-choice="atkinson" aria-pressed="false">Atkinson
+                            Hyperlegible</button>
+                        <button type="button" class="font-btn" data-font-choice="lexend"
+                            aria-pressed="false">Lexend</button>
+                    </div>
+                    <div class="sliders">
+                        <div class="slider">
+                            <div class="slider-head">
+                                <label for="letterSpacing" data-i18n="demoSpacing">Letter spacing</label>
+                                <output id="letterValue" for="letterSpacing">0.00 em</output>
+                            </div>
+                            <div class="range-wrap">
+                                <input type="range" id="letterSpacing" min="-100" max="200" step="1" value="0">
+                            </div>
+                        </div>
+                        <div class="slider">
+                            <div class="slider-head">
+                                <label for="wordSpacing" data-i18n="demoWordSpacing">Word spacing</label>
+                                <output id="wordValue" for="wordSpacing">0.00 em</output>
+                            </div>
+                            <div class="range-wrap">
+                                <input type="range" id="wordSpacing" min="-300" max="800" step="1" value="0">
+                            </div>
+                        </div>
+                        <div class="slider">
+                            <div class="slider-head">
+                                <label for="lineHeight" data-i18n="demoLine">Line height</label>
+                                <output id="lineValue" for="lineHeight">1.40</output>
+                            </div>
+                            <div class="range-wrap">
+                                <input type="range" id="lineHeight" min="100" max="200" step="1" value="140">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="features" id="features" aria-labelledby="features-title">
+            <h2 class="section-label" id="features-title" data-i18n="aboutTitle">What it does</h2>
+            <div class="feature-layout">
+                <div class="feature-main">
+                    <ul class="feature-list">
+                        <li>
+                            <h3 data-i18n="feature1Title">Dyslexic‑friendly fonts</h3>
+                            <p data-i18n="feature1Desc">Choose from Andika, Lexend, Shantell Sans, OpenDyslexic,
+                                Atkinson Hyperlegible Next, or use any custom font available on your system.</p>
+                            <p class="feature-note" data-i18n="fontNote">Note: Language support varies by font.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature2Title">Adjustable spacing</h3>
+                            <p data-i18n="feature2Desc">Increase letter and line spacing.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature3Title">Site exclusion</h3>
+                            <p data-i18n="feature3Desc">Skip pages where the font change could cause issues.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature5Title">Cross‑browser compatible</h3>
+                            <p data-i18n="feature5Desc">Works on Chrome, Firefox, Edge, Brave, and Firefox for Android.
+                            </p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature6Title">Minimal overhead</h3>
+                            <p data-i18n="feature6Desc">Runs with near-zero CPU usage. Stays asleep unless settings
+                                change.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature7Title">Multi‑language interface</h3>
+                            <p data-i18n="feature7Desc">Available in English, Spanish, French, German, Italian,
+                                Portuguese, and Russian.</p>
+                        </li>
+                        <li>
+                            <h3 data-i18n="feature8Title">No data collection</h3>
+                            <p data-i18n="feature8Desc">Everything happens locally. No tracking.</p>
+                        </li>
+                        <li class="feature-source">
+                            <h3 data-i18n="feature9Title">Open source</h3>
+                            <p>
+                                <a href="https://github.com/ernvk23/dyslexia-away" target="_blank"
+                                    rel="noopener noreferrer" class="github-link" aria-label="GitHub repository">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z">
+                                        </path>
+                                    </svg>
+                                    <span data-i18n="feature9Desc">View on GitHub</span>
+                                </a>
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+                <figure class="popup-figure">
+                    <img src="./img/sample.webp" width="258" height="482"
+                        alt="DyslexiaAway extension popup with font, spacing, and site exclusion controls"
+                        loading="lazy" decoding="async">
+                </figure>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="footer-content">
-            <p data-i18n="footerCopyright">&copy; 2026 DyslexiaAway by <a href="https://ernvk23.github.io/"
-                    class="author-link">Edgar R.N</a>. Open-source under GPL-3.0.</p>
-            <div class="footer-links">
-                <a href="https://github.com/ernvk23/dyslexia-away" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-        </div>
+    <footer class="site-footer">
+        <p data-i18n="footerCopyright">&copy; 2026 DyslexiaAway by <a href="https://ernvk23.github.io/"
+                class="author-link">Edgar R.N</a>. Open-source under GPL-3.0.</p>
     </footer>
 </body>
 

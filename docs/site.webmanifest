@@ -4,8 +4,8 @@
     "description": "A simple browser extension that applies a dyslexic-friendly font. For some of us, that small change makes reading a lot easier.",
     "start_url": "./",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#007bff",
+    "background_color": "#fefcf5",
+    "theme_color": "#0278b3",
     "icons": [
         {
             "src": "./img/favicon.png",
