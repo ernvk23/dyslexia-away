@@ -11,6 +11,7 @@
     var menu = document.getElementById('langMenu');
     var current = document.getElementById('langCurrent');
     var options = menu ? Array.prototype.slice.call(menu.querySelectorAll('button[data-lang]')) : [];
+    var currentYear = String(new Date().getFullYear());
 
     function loadMessages(code) {
         return fetch('locales/' + code + '/messages.json')
@@ -37,6 +38,7 @@
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
             var value = messages[el.getAttribute('data-i18n')];
             if (typeof value !== 'string') return;
+            value = value.replace(/\{year\}/g, currentYear);
             if (value.indexOf('<') !== -1) {
                 el.innerHTML = value;
             } else {

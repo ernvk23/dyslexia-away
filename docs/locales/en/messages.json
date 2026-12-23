@@ -33,5 +33,5 @@
     "feature9Title": "Open source",
     "feature9Desc": "View on GitHub",
     "fontNote": "Note: Language support varies by font.",
-    "footerCopyright": "© 2026 DyslexiaAway by <a href=\"https://ernvk23.github.io/\" class=\"author-link\">Edgar R.N</a>. Open-source under GPL-3.0."
+    "footerCopyright": "© {year} DyslexiaAway by <a href=\"https://ernvk23.github.io/\" class=\"author-link\">Edgar R.N</a>. Open-source under GPL-3.0."
 }

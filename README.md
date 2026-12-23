@@ -18,7 +18,7 @@ A simple browser extension that applies a dyslexic-friendly font. For some of us
 
 ## Sample
 
-<img src="./docs/img/sample-full.webp?v=8" alt="Sample" width="60%" style="border-radius: 0.4rem; margin: auto; display: block;">
+<img src="./docs/img/sample-full.webp?v=9" alt="Sample" width="60%" style="border-radius: 0.4rem; margin: auto; display: block;">
 
 ## Installation
 
